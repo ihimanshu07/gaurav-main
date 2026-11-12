@@ -151,6 +151,10 @@
   .hint.show{opacity:1}
   .hint svg{width:30px;height:18px}
   @media(min-width:640px){.hint{left:auto;right:112%;transform:translateY(-50%) rotate(3deg)}.hint svg{transform:none}}
+  .found{position:absolute;top:58%;left:114%;transform:rotate(-3deg);display:flex;align-items:flex-start;gap:3px;white-space:nowrap;font-family:"Caveat",cursive;font-size:22px;color:var(--content-subtle);opacity:0;transition:opacity .45s;pointer-events:none}
+  .found.show{opacity:1}
+  .found svg{width:26px;height:30px;flex:none}
+  @media(min-width:640px){.found{left:auto;right:110%}.found svg{transform:scaleX(-1);order:2}}
   .statuspop{position:absolute;left:118px;bottom:-8px;z-index:20;width:max-content;max-width:250px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(8px);box-shadow:0 12px 32px rgba(0,0,0,.12);padding:12px;display:none}
   .statuspop.open{display:block;animation:pop .18s ease-out}
   @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
@@ -413,6 +417,10 @@
       <div class="hint" id="hint" aria-hidden="true">
         <svg viewBox="0 0 30 18" fill="none"><path d="M2 14 C6 6, 18 4, 26 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 3 L26 6 L22 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>psst, click me!</span>
+      </div>
+      <div class="found" id="found" aria-hidden="true">
+        <svg viewBox="0 0 24 28" fill="none"><path d="M22 24 C18 14, 10 8, 5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 5 L5 4 L7 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>you found me!</span>
       </div>
       <div class="statuspop" id="statuspop">
         <div class="row"><span class="pulse"><i></i></span><span class="lbl">Open to work</span></div>
@@ -772,12 +780,26 @@
   if(links['hero'])links['hero'].classList.add('on');
 
   /* avatar: status popover + 8-bit photo swap */
-  const pop=$('#statuspop'),hint=$('#hint'),av=$('#avatar'),avimg=$('#avatarimg'),avcv=av.querySelector('canvas');
+  const pop=$('#statuspop'),hint=$('#hint'),found=$('#found'),av=$('#avatar'),avimg=$('#avatarimg'),avcv=av.querySelector('canvas');
   const AV_SRC=['assets/profile.jpg','assets/profile-real.jpg'];
   let avAlt=false,pixBusy=false;
   const real=new Image();real.src=AV_SRC[1];
   setTimeout(()=>{if(!pop.classList.contains('open'))hint.classList.add('show')},1400);
   const togglePop=()=>{pop.classList.toggle('open');hint.classList.remove('show')};
+  const blip=()=>{try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+    o.type='square';
+    o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.07);
+    g.gain.setValueAtTime(.11,t);g.gain.setValueAtTime(.11,t+.12);
+    g.gain.exponentialRampToValueAtTime(.001,t+.16);
+    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.17);
+    const o2=actx.createOscillator(),g2=actx.createGain();
+    o2.type='sine';
+    o2.frequency.setValueAtTime(160,t);o2.frequency.exponentialRampToValueAtTime(55,t+.14);
+    g2.gain.setValueAtTime(.3,t);g2.gain.exponentialRampToValueAtTime(.001,t+.18);
+    o2.connect(g2).connect(actx.destination);o2.start(t);o2.stop(t+.2);
+  }catch(e){}};
   const coverRect=(iw,ih,cw,ch)=>{const s=Math.max(cw/iw,ch/ih),sw=cw/s,sh=ch/s;return[(iw-sw)/2,(ih-sh)/2,sw,sh]};
   const off=document.createElement('canvas'),octx=off.getContext('2d'),ctx=avcv.getContext('2d');
   const drawPix=(img,block)=>{
@@ -790,7 +812,7 @@
   };
   const pixSwap=()=>{
     if(pixBusy)return;
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){avAlt=!avAlt;avimg.src=AV_SRC[avAlt?1:0];return}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){avAlt=!avAlt;avimg.src=AV_SRC[avAlt?1:0];found.classList.toggle('show',avAlt);return}
     pixBusy=true;
     const dpr=Math.min(2,devicePixelRatio||1);
     avcv.width=110*dpr;avcv.height=110*dpr;avcv.style.opacity=1;
@@ -801,11 +823,11 @@
       const block=Math.max(1,Math.round(1+(half?t*2:(1-t)*2)*(MAX-1)));
       drawPix(half||!to.complete||!to.naturalWidth?avimg:to,block);
       if(t<1)requestAnimationFrame(step);
-      else{avAlt=!avAlt;avimg.src=AV_SRC[avAlt?1:0];avcv.style.opacity=0;pixBusy=false}
+      else{avAlt=!avAlt;avimg.src=AV_SRC[avAlt?1:0];avcv.style.opacity=0;pixBusy=false;found.classList.toggle('show',avAlt)}
     };
     requestAnimationFrame(step);
   };
-  const avatarGo=()=>{togglePop();pixSwap()};
+  const avatarGo=()=>{togglePop();pixSwap();blip()};
   av.onclick=avatarGo;
   av.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();avatarGo()}};
   document.addEventListener('click',e=>{if(!pop.contains(e.target)&&!av.contains(e.target))pop.classList.remove('open')});
