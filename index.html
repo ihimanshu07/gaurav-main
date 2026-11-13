@@ -96,18 +96,7 @@
   #burger{display:none}
   @media(max-width:767px){.topnav{display:none}#burger{display:flex}}
 
-  /* ---- index rail (right side, big screens) ---- */
-  .indexrail{position:fixed;top:50%;transform:translateY(-50%);z-index:30;display:none;right:max(1.5rem,calc(50% - 440px - 10rem))}
-  @media(min-width:1440px){.indexrail{display:block}}
-  .indexrail::before{content:"";position:absolute;top:0;right:0;height:100%;border-right:1px dotted color-mix(in srgb,var(--content-subtle) 20%,transparent)}
-  .indexrail-in{position:relative;padding-right:20px}
-  .indexrail p{margin-bottom:24px;text-align:right;font-size:11px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--content-subtle)}
-  .indexrail ul{list-style:none;display:flex;flex-direction:column;align-items:flex-end;gap:20px}
-  .indexrail a{display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--content-subtle);transition:color .2s}
-  .indexrail a:hover{color:var(--content-muted)}
-  .indexrail a .tick{display:inline-block;height:2px;width:0;opacity:0;margin-left:0;border-radius:99px;background:var(--content-muted);transition:all .25s}
-  .indexrail a.on{color:var(--content)}
-  .indexrail a.on .tick{width:20px;opacity:1;margin-left:12px}
+
 
   /* ---- layout ---- */
   .col{width:min(50rem,100%);margin:0 auto;padding:0 32px}
@@ -168,6 +157,13 @@
   .hero h1{margin-top:28px;font-size:42px;line-height:1.08;font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
   @media(min-width:640px){.hero h1{font-size:52px}}
   .hero h1 .dim{display:inline-block;font-size:.5em;color:var(--content-secondary);font-weight:700;font-family:"Geist",-apple-system,sans-serif;margin-top:-14px}
+  .hero h1 .mw{display:inline-block}
+  .hero h1 .mw span{display:inline-block;white-space:pre}
+  .hero h1 .mw.in span{animation:mcharin .32s both;animation-delay:calc(var(--i)*22ms)}
+  .hero h1 .mw.out span{animation:mcharout .32s both;animation-delay:calc(var(--i)*22ms)}
+  @keyframes mcharin{from{opacity:0;transform:translateY(5px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes mcharout{to{opacity:0;transform:translateY(-5px);filter:blur(5px)}}
+  @media(prefers-reduced-motion:reduce){.hero h1 .mw.in span,.hero h1 .mw.out span{animation:none}}
   .hl{position:relative;z-index:0;white-space:nowrap}
   html.dark .hl{color:#171717}
   .hl svg{position:absolute;left:-7px;top:-3px;width:calc(100% + 14px);height:calc(100% + 7px);z-index:-1;transform:scaleX(0);transform-origin:left center}
@@ -370,7 +366,7 @@
       <a href="#projects">Projects</a>
       <a href="#certificates">Certificates</a>
       <a href="#highlights">Gallery</a>
-      <a href="#contact">Resume</a>
+      <a href="https://drive.google.com/file/d/1iRS-Ap4lZeBKb62iP2o5RYhawo6I0RHf/view?usp=drivesdk" target="_blank" rel="noopener">Resume</a>
     </div>
     <div class="topbtns">
       <button class="iconbtn" id="themebtn" aria-label="Toggle theme">
@@ -386,21 +382,9 @@
     <a href="#projects">Projects</a>
     <a href="#certificates">Certificates</a>
     <a href="#highlights">Gallery</a>
-    <a href="#contact">Resume</a>
+    <a href="https://drive.google.com/file/d/1iRS-Ap4lZeBKb62iP2o5RYhawo6I0RHf/view?usp=drivesdk" target="_blank" rel="noopener">Resume</a>
   </nav>
 </header>
-
-<nav class="indexrail" aria-label="Page index">
-  <div class="indexrail-in">
-    <p>Index</p>
-    <ul>
-      <li><a href="#hero" data-spy="hero">Hero<span class="tick"></span></a></li>
-      <li><a href="#skills" data-spy="skills">Skills<span class="tick"></span></a></li>
-      <li><a href="#projects" data-spy="projects">Projects<span class="tick"></span></a></li>
-      <li><a href="#highlights" data-spy="highlights">Highlights<span class="tick"></span></a></li>
-    </ul>
-  </div>
-</nav>
 
 <main>
 
@@ -427,19 +411,19 @@
         <div class="sub">Varanasi, India &middot; <span id="ist">--:--</span> IST</div>
       </div>
     </div>
-    <h1>Hi, I'm <span class="hl" id="hl">Gaurav<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 22 3.5, 58 4, 98 6.5 L 97.5 20.5 C 62 23, 28 22.5, 2.5 20.5 Z" fill="#fff44f"/></svg></span><br><span class="dim">a software developer.</span></h1>
+    <h1>Hi, I'm <span class="hl" id="hl">Gaurav<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 22 3.5, 58 4, 98 6.5 L 97.5 20.5 C 62 23, 28 22.5, 2.5 20.5 Z" fill="#fff44f"/></svg></span><br><span class="dim"><span class="mw in" id="mw"></span></span></h1>
     <p class="lead">I build practical backend systems using <a href="#skills">Python</a>, <a href="#skills">FastAPI</a>, and <a href="#skills">PostgreSQL</a> — with a strong emphasis on clean APIs, useful dashboards, and shipping things people actually use.</p>
     <div class="btnrow">
       <div class="seg" id="seg" role="tablist" data-active="0">
         <span class="seg-ind" aria-hidden="true"></span>
-        <button type="button" role="tab" aria-selected="true" class="seg-btn on" data-href="mailto:gauravsingx@gmail.com?subject=Resume%20request">Resume / CV</button>
+        <button type="button" role="tab" aria-selected="true" class="seg-btn on" data-href="https://drive.google.com/file/d/1iRS-Ap4lZeBKb62iP2o5RYhawo6I0RHf/view?usp=drivesdk">Resume / CV</button>
         <button type="button" role="tab" aria-selected="false" class="seg-btn" data-href="mailto:gauravsingx@gmail.com?subject=Hello%20Gaurav">Get in touch</button>
       </div>
     </div>
     <div class="socials">
       <a class="soc-gh" href="https://github.com/ihimanshu07" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
       <a class="soc-li" href="https://www.linkedin.com/in/gauravsingh31/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-      <a class="soc-mail" href="mailto:gauravsingx@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></a>
+      <a class="soc-mail" href="mailto:gauravsingx@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6H10v6H8V4h6V0H6v6H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z"/></svg></a>
     </div>
     <div class="focus rv">
       <div class="l">
@@ -706,8 +690,7 @@
 
   /* theme */
   const root=document.documentElement;
-  const saved=localStorage.getItem('theme');
-  if(saved==='dark'||(!saved&&matchMedia('(prefers-color-scheme: dark)').matches))root.classList.add('dark');
+  root.classList.remove('dark');
   const syncIcon=()=>{const d=root.classList.contains('dark');$('#sun').style.display=d?'none':'';$('#moon').style.display=d?'':'none'};
   syncIcon();
   let actx,noiseBuf;
@@ -733,7 +716,7 @@
     }catch(e){}
   };
   const toggleTheme=e=>{
-    const apply=()=>{root.classList.toggle('dark');const d=root.classList.contains('dark');localStorage.setItem('theme',d?'dark':'light');syncIcon();thump(d)};
+    const apply=()=>{root.classList.toggle('dark');const d=root.classList.contains('dark');syncIcon();thump(d)};
     if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){apply();return}
     let x,y;
     if(e&&e.clientX){x=e.clientX;y=e.clientY}
@@ -754,7 +737,7 @@
   if(seg)seg.querySelectorAll('.seg-btn').forEach((b,i)=>b.onclick=()=>{
     seg.dataset.active=i;
     seg.querySelectorAll('.seg-btn').forEach((x,n)=>{x.classList.toggle('on',n===i);x.setAttribute('aria-selected',n===i)});
-    if(b.dataset.href)location.href=b.dataset.href;
+    if(b.dataset.href){b.dataset.href.startsWith('http')?window.open(b.dataset.href,'_blank','noopener'):location.href=b.dataset.href}
   });
 
   /* mobile menu */
@@ -764,20 +747,23 @@
   /* hand-drawn highlight */
   requestAnimationFrame(()=>$('#hl').classList.add('go'));
 
+  /* text morph: rotating tagline (forgeui-style) */
+  const MWORDS=['a software developer.','fueled by white monster and clean code.','a full-stack engineer.','who builds scalable web apps.','turning complex logic into clean code.'];
+  const mw=$('#mw');let wi=0;
+  const mrender=w=>{mw.innerHTML='';[...w].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);mw.appendChild(s)})};
+  mrender(MWORDS[0]);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(()=>{
+      if(document.hidden)return;
+      wi=(wi+1)%MWORDS.length;
+      mw.classList.remove('in');mw.classList.add('out');
+      setTimeout(()=>{mrender(MWORDS[wi]);mw.classList.remove('out');mw.classList.add('in')},mw.children.length*22+330);
+    },2800);
+  }
+
   /* reveal on scroll */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
   $$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%6)*60+'ms';io.observe(el)});
-
-  /* index rail scroll-spy */
-  const links=Object.fromEntries($$('[data-spy]').map(a=>[a.dataset.spy,a]));
-  const spy=new IntersectionObserver(es=>{
-    es.forEach(e=>{ if(e.isIntersecting){
-      Object.values(links).forEach(a=>a.classList.remove('on'));
-      const a=links[e.target.id]; if(a)a.classList.add('on');
-    }});
-  },{rootMargin:'-40% 0px -55% 0px'});
-  ['hero','skills','projects','highlights'].forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
-  if(links['hero'])links['hero'].classList.add('on');
 
   /* avatar: status popover + 8-bit photo swap */
   const pop=$('#statuspop'),hint=$('#hint'),found=$('#found'),av=$('#avatar'),avimg=$('#avatarimg'),avcv=av.querySelector('canvas');
