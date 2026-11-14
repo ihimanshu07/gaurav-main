@@ -94,6 +94,10 @@
   .mobilemenu a:last-child{border-bottom:none}
   .mobilemenu.open{display:flex}
   #burger{display:none}
+  #burger svg line{transition:transform .28s cubic-bezier(.4,0,.2,1),opacity .18s;transform-box:fill-box;transform-origin:center}
+  #burger.open svg line:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  #burger.open svg line:nth-child(2){transform:scaleX(0);opacity:0}
+  #burger.open svg line:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
   @media(max-width:767px){.topnav{display:none}#burger{display:flex}}
 
 
@@ -284,33 +288,14 @@
   .cert-row .who{margin-left:auto;font-size:11px;color:var(--content-subtle);flex:none}
   .cert-link{margin-top:16px}
 
-  /* ---- beyond ---- */
-  .beyond{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}
-  .beyond .panel{padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--surface-subtle)}
-  .beyond h3{font-size:13px;font-weight:600;color:var(--content-muted);display:flex;justify-content:space-between;align-items:center}
-  /* film strip */
-  .film{font-family:"Geist Mono",monospace;margin-top:4px}
-  .film-label{margin-bottom:10px;text-align:center;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--content-subtle)}
-  .strip{position:relative;border-radius:4px;background:#171717;padding:14px 8px;border:1px solid #262626;box-shadow:0 8px 20px rgba(0,0,0,.14)}
-  .sprockets{position:absolute;top:0;bottom:0;width:14px;display:flex;flex-direction:column;justify-content:space-evenly}
-  .sprockets.l{left:0}.sprockets.r{right:0}
-  .sprockets i{display:block;margin:0 auto;width:7px;height:9px;border-radius:1.5px;background:#3f3f3f}
-  .frames{display:flex;gap:5px;margin:0 16px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-  .frame{position:relative;flex:none;width:66px;height:82px;overflow:hidden;border:2px solid #2e2e2e;background:#262626;cursor:pointer;padding:0}
-  .frame img{width:100%;height:100%;object-fit:cover;transition:scale .3s ease-out}
-  .frame:hover img{scale:1.1}
-  .frame:focus-visible{outline:2px solid var(--content-subtle);outline-offset:2px}
-  .fno{position:absolute;bottom:3px;left:3px;background:rgba(0,0,0,.65);color:#fff;font:8px "Geist Mono",monospace;padding:1px 4px;letter-spacing:.05em}
 
   /* ---- footer ---- */
-  footer{margin-top:60px;padding-bottom:96px}
-  .call{display:flex;justify-content:center;margin-top:40px}
-  .callbtn{display:inline-flex;align-items:center;padding:5px 18px 5px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-float);font-size:14px;font-weight:600;box-shadow:0 1px 2px var(--shadow-hard);transition:all .15s}
-  .callbtn:hover{box-shadow:none}
-  .callbtn img{width:26px;height:26px;border-radius:8px;object-fit:cover;margin-right:4px}
-  .callbtn .you{display:inline-flex;align-items:center;gap:6px;max-width:0;overflow:hidden;opacity:0;white-space:nowrap;transition:all .2s}
-  .callbtn:hover .you{max-width:120px;opacity:1;margin-right:8px}
-  .callbtn .you em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--content-secondary);color:var(--content-inverted)}
+  footer{position:relative;margin-top:60px;padding-bottom:48px}
+  footer::before{content:"";position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);z-index:-1;width:max(130vw,900px);height:320px;pointer-events:none;filter:blur(28px);
+    background:radial-gradient(55% 62% at 50% 108%,rgba(34,197,94,.5),rgba(74,222,128,.28) 45%,rgba(134,239,172,.12) 72%,transparent)}
+  html.dark footer::before{background:radial-gradient(55% 62% at 50% 100%,rgba(37,99,235,.5),rgba(30,64,175,.28) 45%,rgba(30,58,138,.1) 72%,transparent)}
+  @media(max-width:639px){footer::before{height:260px}}
+
   .footrow{display:flex;flex-direction:column;align-items:center;gap:28px;margin-top:36px}
   @media(min-width:768px){.footrow{flex-direction:row;justify-content:space-between;align-items:flex-start}}
   .footrow .lft{text-align:center}
@@ -325,18 +310,6 @@
   .botfade{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:40;pointer-events:none;mask:linear-gradient(to top,black 55%,transparent);-webkit-mask:linear-gradient(to top,black 55%,transparent)}
   .botfade i{position:absolute;inset:0;background:linear-gradient(to top,var(--surface),transparent);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 
-  /* ---- detail modal ---- */
-  .modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.4);backdrop-filter:blur(4px)}
-  .modal.open{display:flex}
-  .modal-card{position:relative;width:min(24rem,100%);border:1px solid var(--line);border-radius:20px;background:var(--surface-panel);box-shadow:0 32px 80px rgba(0,0,0,.3);overflow:hidden;animation:pop .2s ease-out}
-  .modal-x{position:absolute;top:12px;right:12px;z-index:2;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:99px;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);color:var(--content-secondary);transition:all .15s}
-  .modal-x:hover{color:var(--content);scale:.94}
-  .modal-imgw{height:220px;overflow:hidden;border-bottom:1px solid var(--line)}
-  .modal-imgw img{width:100%;height:100%;object-fit:cover}
-  .modal-body{padding:18px 20px 22px}
-  .modal-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .modal-top h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
-  .modal-body p{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--content-secondary)}
 
   /* ---- command palette ---- */
   .pal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;background:rgba(0,0,0,.35);backdrop-filter:blur(3px)}
@@ -351,6 +324,37 @@
   .pal-item .tag{margin-left:auto;font-size:11px;color:var(--content-subtle)}
   .pal-item.on{background:var(--surface-raised);color:var(--content)}
   .pal-empty{padding:18px;text-align:center;font-size:13px;color:var(--content-subtle)}
+
+  /* ---- mobile tuning ---- */
+  @media(max-width:767px){
+    .topbar-in{padding:10px 16px}
+    .mobilemenu{padding:8px 16px 14px}
+  }
+  @media(max-width:639px){
+    .col{padding:0 20px}
+    h2.sec{font-size:clamp(30px,8.5vw,36px)}
+    .sechead{flex-wrap:wrap;row-gap:6px}
+    .hero h1{font-size:clamp(34px,10.5vw,42px)}
+    .hero h1 .dim{margin-top:-10px;font-size:.46em}
+    .statuspop{left:0;top:calc(100% + 10px);bottom:auto;max-width:min(250px,calc(100vw - 40px))}
+    .seg{width:100%}
+    .seg-btn{min-width:0;padding:9px 12px;font-size:13.5px}
+    .skills{gap:10px 14px}
+    .about{padding:20px}
+    .cert-card{padding:18px}
+    .cert-num{font-size:44px}
+    .pj-card{padding:16px;border-radius:24px}
+    .socials a{width:42px;height:42px}
+  }
+  @media(max-width:479px){
+    .cover{height:210px;margin-top:32px}
+    .avatar{width:96px;height:96px;border-radius:19px}
+    .avatar img,.avatar canvas{border-radius:18px}
+    .avatar-wrap{margin-top:-80px}
+    .hint,.found{display:none}
+    .focus>svg{display:none}
+    .footrow .big{font-size:22px}
+  }
 </style>
 </head>
 <body>
@@ -365,7 +369,7 @@
     <div class="topnav">
       <a href="#projects">Projects</a>
       <a href="#certificates">Certificates</a>
-      <a href="#highlights">Gallery</a>
+
       <a href="https://drive.google.com/file/d/1iRS-Ap4lZeBKb62iP2o5RYhawo6I0RHf/view?usp=drivesdk" target="_blank" rel="noopener">Resume</a>
     </div>
     <div class="topbtns">
@@ -381,7 +385,7 @@
   <nav class="mobilemenu" id="mmenu">
     <a href="#projects">Projects</a>
     <a href="#certificates">Certificates</a>
-    <a href="#highlights">Gallery</a>
+
     <a href="https://drive.google.com/file/d/1iRS-Ap4lZeBKb62iP2o5RYhawo6I0RHf/view?usp=drivesdk" target="_blank" rel="noopener">Resume</a>
   </nav>
 </header>
@@ -597,54 +601,13 @@
     </div>
   </div>
 
-  <div class="beyond">
-    <div class="panel rv">
-      <div class="film">
-        <p class="film-label">Roll 07 &middot; Travel &mdash; places I've been</p>
-        <div class="strip">
-          <div class="sprockets l"></div><div class="sprockets r"></div>
-          <div class="frames">
-            <button class="frame" data-t="Amritsar" data-tag="Punjab" data-d="Home of the Golden Temple (Harmandir Sahib), the holiest gurdwara in Sikhism — a gold-covered sanctum floating in the Amrit Sarovar. The langar there serves free meals to over 50,000 people a day."><img src="assets/photos/amritsar.jpg" alt="Amritsar"><span class="fno">01</span></button>
-            <button class="frame" data-t="Chitkul" data-tag="Himachal · 3,450 m" data-d="The last inhabited village before the Indo-Tibet border, tucked in Kinnaur on the Baspa river. Famously cold, famously quiet — 'the last village of India'."><img src="assets/photos/chitkul.jpg" alt="Chitkul"><span class="fno">02</span></button>
-            <button class="frame" data-t="Kalpa" data-tag="Himachal · Kinnaur" data-d="An apple-orchard village staring straight at the Kinner Kailash range. On a clear morning the 6,000 m peaks feel close enough to touch."><img src="assets/photos/kalpa.jpg" alt="Kalpa"><span class="fno">03</span></button>
-            <button class="frame" data-t="Kaza" data-tag="Himachal · Spiti" data-d="The main town of Spiti Valley — a high-altitude cold desert on the Spiti river, and the base for Key Monastery and some of the starriest skies in India."><img src="assets/photos/kaza.jpg" alt="Kaza"><span class="fno">04</span></button>
-            <button class="frame" data-t="Manali" data-tag="Himachal · Kullu" data-d="The classic Himalayan hill town on the Beas river — gateway to Solang Valley and the Rohtang route into Lahaul."><img src="assets/photos/manali.jpg" alt="Manali"><span class="fno">05</span></button>
-            <button class="frame" data-t="Shimla" data-tag="Himachal · capital" data-d="The state capital and former summer capital of British India — colonial-era Mall Road, Christ Church, and a ridge of deodar forests."><img src="assets/photos/shimla.jpg" alt="Shimla"><span class="fno">06</span></button>
-            <button class="frame" data-t="Sissu" data-tag="Himachal · Lahaul" data-d="A waterfall village on the Chandra river, just north of the Atal Tunnel — the first taste of Lahaul's raw, treeless landscape."><img src="assets/photos/sissu.jpg" alt="Sissu"><span class="fno">07</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="panel rv">
-      <div class="film">
-        <p class="film-label">Roll 06 &middot; Anime &mdash; favourites</p>
-        <div class="strip">
-          <div class="sprockets l"></div><div class="sprockets r"></div>
-          <div class="frames">
-            <button class="frame" data-t="Naruto" data-tag="Shonen · Pierrot" data-d="A knucklehead ninja of the Hidden Leaf who dreams of becoming Hokage. The story that made a generation say 'dattebayo' — 720 episodes of pure perseverance."><img src="assets/anime/naruto.jpg" alt="Naruto"><span class="fno">01</span></button>
-            <button class="frame" data-t="One Piece" data-tag="Shonen · Toei" data-d="Monkey D. Luffy and the Straw Hats sail the Grand Line hunting for the legendary One Piece. The longest-running adventure in anime — and still paying off setups from decades ago."><img src="assets/anime/one-piece.jpg" alt="One Piece"><span class="fno">02</span></button>
-            <button class="frame" data-t="Death Note" data-tag="Thriller · Madhouse" data-d="A top student finds a notebook that kills anyone whose name is written in it, and decides to play god. A 37-episode cat-and-mouse duel between Light and L."><img src="assets/anime/death-note.jpg" alt="Death Note"><span class="fno">03</span></button>
-            <button class="frame" data-t="Attack on Titan" data-tag="Dark fantasy · WIT/MAPPA" data-d="Humanity's last city hides behind walls from man-eating titans — until the walls fall. Eren Yeager's war for freedom rewrites everything you think you know, twice."><img src="assets/anime/attack-on-titan.jpg" alt="Attack on Titan"><span class="fno">04</span></button>
-            <button class="frame" data-t="Hunter x Hunter" data-tag="Adventure · Madhouse" data-d="Gon Freecss takes the deadly Hunter Exam to find his father. Starts cheerful, ends with the Nen system and Chimera Ant arc — some of the best writing in shonen."><img src="assets/anime/hunter-x-hunter.jpg" alt="Hunter x Hunter"><span class="fno">05</span></button>
-            <button class="frame" data-t="Black Clover" data-tag="Fantasy · Pierrot" data-d="Asta is born with no magic in a world where magic is everything — so he screams louder and swings a bigger sword. Anti-magic vs the Wizard King dream."><img src="assets/anime/black-clover.jpg" alt="Black Clover"><span class="fno">06</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+
 </section>
 
 <div class="band" aria-hidden="true"><span class="j jl jt"></span><span class="j jr jt"></span><span class="j jl jb"></span><span class="j jr jb"></span></div>
 
 <!-- ============ FOOTER ============ -->
 <footer id="contact" class="col">
-  <div class="call rv">
-    <a class="callbtn" href="mailto:gauravsingx@gmail.com?subject=Book%20a%20call">
-      <img src="assets/profile.jpg" alt="">
-      <span class="you"><span style="font-size:12px">+</span><em>You</em></span>
-      Book a call
-    </a>
-  </div>
   <div class="footrow rv">
     <div class="lft">
       <p class="big">Let's build something amazing.</p>
@@ -652,25 +615,12 @@
       <a class="mail" href="mailto:gauravsingx@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>gauravsingx@gmail.com</a>
     </div>
   </div>
-  <p class="copy">&copy; 2026 Crafted with &#9829; by Gaurav Singh.</p>
+  <p class="copy">&copy; 2026 Crafted with <span style="color:#e5484d">&#9829;</span> by Gaurav Singh.</p>
 </footer>
 
 </main>
 
 <div class="botfade" aria-hidden="true"><i></i></div>
-
-<!-- detail modal -->
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <button class="modal-x" id="modalx" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="modal-imgw"><img id="modalimg" src="" alt=""></div>
-    <div class="modal-body">
-      <div class="modal-top"><h3 id="modalt"></h3><span class="chip" id="modaltag"></span></div>
-      <p id="modald"></p>
-      <a id="modallink" class="btn" href="#" style="margin-top:16px;display:none;width:fit-content">Visit &#8599;</a>
-    </div>
-  </div>
-</div>
 
 <!-- command palette -->
 <div class="pal" id="pal" role="dialog" aria-label="Command menu">
@@ -741,14 +691,16 @@
   });
 
   /* mobile menu */
-  $('#burger').onclick=()=>$('#mmenu').classList.toggle('open');
-  $$('#mmenu a').forEach(a=>a.onclick=()=>$('#mmenu').classList.remove('open'));
+  const bg=$('#burger'),mm=$('#mmenu');
+  const setMenu=o=>{mm.classList.toggle('open',o);bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+  bg.onclick=()=>setMenu(!mm.classList.contains('open'));
+  $$('#mmenu a').forEach(a=>a.onclick=()=>setMenu(false));
 
   /* hand-drawn highlight */
   requestAnimationFrame(()=>$('#hl').classList.add('go'));
 
   /* text morph: rotating tagline (forgeui-style) */
-  const MWORDS=['a software developer.','fueled by white monster and clean code.','a full-stack engineer.','who builds scalable web apps.','turning complex logic into clean code.'];
+  const MWORDS=['a software developer.','a full-stack engineer.','who builds scalable web apps.'];
   const mw=$('#mw');let wi=0;
   const mrender=w=>{mw.innerHTML='';[...w].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);mw.appendChild(s)})};
   mrender(MWORDS[0]);
@@ -801,7 +753,7 @@
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){avAlt=!avAlt;avimg.src=AV_SRC[avAlt?1:0];found.classList.toggle('show',avAlt);return}
     pixBusy=true;
     const dpr=Math.min(2,devicePixelRatio||1);
-    avcv.width=110*dpr;avcv.height=110*dpr;avcv.style.opacity=1;
+    avcv.width=av.clientWidth*dpr;avcv.height=av.clientHeight*dpr;avcv.style.opacity=1;
     const to=new Image();to.src=AV_SRC[avAlt?0:1];
     const D=600,MAX=16,t0=performance.now();
     const step=now=>{
@@ -821,26 +773,6 @@
     $('#ist').textContent=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')};
   clock();setInterval(clock,30000);
 
-  /* film strip sprocket holes */
-  $$('.sprockets').forEach(s=>{for(let i=0;i<8;i++)s.appendChild(document.createElement('i'))});
-
-  /* thumbs -> detail modal */
-  const modal=$('#modal');
-  const openModal=b=>{
-    $('#modalimg').src=b.querySelector('img').src;
-    $('#modalimg').alt=b.dataset.t;
-    $('#modalt').textContent=b.dataset.t;
-    $('#modaltag').textContent=b.dataset.tag;
-    $('#modald').textContent=b.dataset.d;
-    const l=$('#modallink');
-    if(b.dataset.link){l.href=b.dataset.link;l.style.display=''}else l.style.display='none';
-    modal.classList.add('open');
-  };
-  $$('.frame').forEach(b=>b.onclick=()=>openModal(b));
-  const closeModal=()=>modal.classList.remove('open');
-  $('#modalx').onclick=closeModal;
-  modal.onclick=e=>{if(e.target===modal)closeModal()};
-
   /* command palette */
   const pal=$('#pal'),pin=$('#palinput'),plist=$('#pallist');
   const items=[
@@ -848,7 +780,6 @@
     {t:'Go to Skills',s:'section',f:()=>go('#skills')},
     {t:'Go to Projects',s:'section',f:()=>go('#projects')},
     {t:'Go to Certificates',s:'section',f:()=>go('#certificates')},
-    {t:'Go to Gallery',s:'section',f:()=>go('#highlights')},
     {t:'Toggle theme',s:'action',f:toggleTheme},
     {t:'Copy email',s:'action',f:()=>navigator.clipboard&&navigator.clipboard.writeText('gauravsingx@gmail.com')},
     {t:'Visit the pond',s:'fun',f:()=>location.href='pond.html'},
@@ -876,7 +807,7 @@
     if(e.key==='Enter'&&vis[sel]){vis[sel].f();closePal()}
   });
   pal.onclick=e=>{if(e.target===pal)closePal()};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
   pin.oninput=()=>{sel=0;render()};
 })();
 </script>
