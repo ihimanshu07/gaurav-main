@@ -59,10 +59,6 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
   .art canvas[data-ready]{opacity:1}
   #sky{cursor:default}
   .art-ground{margin-top:60px}
-  .hintline{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:var(--muted);
-    opacity:0;transition:opacity .6s;pointer-events:none;z-index:2}
-  .art-sky:hover .hintline{opacity:.8}
-  @media(hover:none){.hintline{display:none}}
 
   /* ---- theme reveal: Magic UI AnimatedThemeToggler — the new theme is clipped in
          as a circle growing from the click; scene.js drives the clip-path ---- */
@@ -333,7 +329,6 @@ try{document.documentElement.setAttribute('data-theme',localStorage.getItem('the
 <!-- ======== stippled sky ======== -->
 <div class="art art-sky">
   <canvas id="sky" role="img" aria-label="A starry sky with a rotating galaxy, a ringed planet and drifting spaceships. Clicking the galaxy switches between dark and light mode"></canvas>
-  <p class="hintline">click the galaxy to change the lights &middot; poke anything else</p>
 </div>
 
 <main>
