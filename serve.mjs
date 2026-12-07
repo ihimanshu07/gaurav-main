@@ -24,7 +24,14 @@ const mime = {
 };
 
 const server = createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let path;
+  try {
+    // a protocol-relative request target like "//" makes new URL throw, which took the server down
+    path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  } catch {
+    res.writeHead(400).end('Bad Request');
+    return;
+  }
   let file = normalize(join(root, path));
   if (!file.startsWith(root)) {
     res.writeHead(403).end('Forbidden');
@@ -33,7 +40,11 @@ const server = createServer(async (req, res) => {
   for (const candidate of [file, file + '.html', join(file, 'index.html')]) {
     try {
       const body = await readFile(candidate);
-      res.writeHead(200, { 'Content-Type': mime[extname(candidate)] || 'application/octet-stream' });
+      res.writeHead(200, {
+        'Content-Type': mime[extname(candidate)] || 'application/octet-stream',
+        // dev server: never let the browser serve a stale script after an edit
+        'Cache-Control': 'no-store, must-revalidate',
+      });
       res.end(body);
       return;
     } catch {}
